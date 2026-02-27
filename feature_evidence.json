@@ -1,0 +1,51 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-mobile-optimized-customer-facing-ordering-page-at-route-order-tableid-when-a-customer-scans-the-qr-code-for-a-table-this-page-loads-showing-the-restaurant-name-and-logo-the-table-number-the-full-menu-grouped-by-category-with-item-images-names-descriptions-and-prices-the-customer-can-add-remove-items-adjust-quantities-via-buttons-and-see-a-running-cart-summary-at-the-bottom-a-place-order-button-submits-the-cart-to-the-backend-placeorder-function-on-success-show-a-confirmation-screen-with-an-order-summary-the-page-must-be-fully-usable-on-a-mobile-viewport-without-the-sidebar-or-admin-navigation",
+      "featureTitle": "Create a mobile-optimized customer-facing ordering page at route `/order/:tableId`. When a customer scans the QR code for a table, this page loads showing: the restaurant name and logo, the table number, the full menu grouped by category with item images, names, descriptions, and prices. The customer can add/remove items, adjust quantities via +/- buttons, and see a running cart summary at the bottom. A 'Place Order' button submits the cart to the backend `placeOrder` function. On success, show a confirmation screen with an order summary. The page must be fully usable on a mobile viewport without the sidebar or admin navigation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/customer/CartPanel.tsx",
+        "frontend/src/components/customer/CustomerMenuItem.tsx",
+        "frontend/src/components/customer/OrderConfirmation.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CustomerOrder.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "qr-code@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-qr-codes-generated-on-the-table-management-page-so-that-each-table-s-qr-code-encodes-the-url-order-tableid-e-g-order-01-for-table-01-the-existing-simpleqrcode-and-qrcodemodal-components-should-use-this-url-as-the-qr-value-so-that-scanning-the-code-navigates-to-the-correct-customer-ordering-page",
+      "featureTitle": "Update the QR codes generated on the Table Management page so that each table's QR code encodes the URL `/order/:tableId` (e.g., `/order/01` for Table 01). The existing `SimpleQRCode` and `QRCodeModal` components should use this URL as the QR value so that scanning the code navigates to the correct customer ordering page.",
+      "files": [
+        "frontend/src/components/tables/QRCodeModal.tsx",
+        "frontend/src/components/tables/TableCard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "qr-code@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

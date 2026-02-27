@@ -1,0 +1,82 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mobile Customer Ordering Page via QR Code Scan",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Create a mobile-optimized customer-facing ordering page at route `/order/:tableId` that displays the restaurant menu, allows customers to build a cart with quantity controls, and submit orders to the backend without admin navigation",
+      "acceptanceCriteria": [
+        "Route `/order/:tableId` renders the customer ordering page without the admin sidebar or layout",
+        "The page displays the restaurant logo and name at the top and the table number prominently",
+        "Menu items are fetched from the backend and grouped by category",
+        "Each item card shows image, name, description, price, and an Add button",
+        "Added items appear in a sticky cart panel at the bottom with quantity controls (+/-) and item subtotals",
+        "A 'Place Order' button is visible when the cart has at least one item",
+        "Tapping 'Place Order' calls the backend `placeOrder` function with the tableId and cart items",
+        "On success, a confirmation screen displays the order summary and a 'Thank you' message",
+        "The page layout is responsive and optimized for mobile screens (max-width ~430px)",
+        "No admin sidebar, header, or footer from the admin Layout is rendered on this page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CustomerOrder.tsx",
+          "operation": "create",
+          "description": "Create a standalone mobile-optimized customer ordering page component that fetches menu items via `useQueries.useMenuItems()`, groups them by category, displays restaurant branding (logo from frontend/public/assets/generated/restaurant-logo.dim_128x128.png and name), shows the table number from route params, renders item cards with images/prices/descriptions and Add buttons, manages a local cart state with quantity controls, displays a sticky bottom cart summary with item counts and total, and provides a 'Place Order' button that calls the backend `placeOrder` mutation with tableNumber (as bigint) and cart items. On successful order placement, show a confirmation screen with order summary and thank-you message. Use Tailwind for mobile-first responsive styling with max-width constraints. Do not import or use the Layout component."
+        },
+        {
+          "path": "frontend/src/components/customer/CustomerMenuItem.tsx",
+          "operation": "create",
+          "description": "Create a reusable menu item card component for the customer ordering page that displays item image, name, category badge, price (formatted via `formatCurrency`), description, and an 'Add to Cart' button. Accept props for the menu item data and an onAdd callback. Use mobile-optimized card styling with rounded corners, shadows, and tap-friendly button sizing."
+        },
+        {
+          "path": "frontend/src/components/customer/CartPanel.tsx",
+          "operation": "create",
+          "description": "Create a sticky bottom cart panel component that displays all items in the cart with quantity controls (+/- buttons), item subtotals, and a grand total. Include a 'Place Order' button (disabled when cart is empty) that triggers order submission. Use a slide-up or expandable design for mobile with a tap target to show/hide full cart details. Style with a white/light background, shadow, and rounded top corners."
+        },
+        {
+          "path": "frontend/src/components/customer/OrderConfirmation.tsx",
+          "operation": "create",
+          "description": "Create an order confirmation screen component that displays a success icon, thank-you message, table number, ordered items list with quantities and prices, total amount, and a button to start a new order (clears cart and returns to menu view). Use celebratory styling with green accent colors and clear typography."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a new route definition for `/order/:tableId` that renders the CustomerOrder page component directly without wrapping it in the root Layout route. Ensure this route is registered at the router level so it is accessible as a standalone page outside the admin layout. Import the CustomerOrder component at the top of the file."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a new mutation hook `usePlaceOrder` that calls the backend `placeOrder(tableNumber: bigint, items: OrderItem[])` method. Accept tableNumber as a string (convert to bigint internally) and items array. On success, invalidate the orders query cache. Return the mutation object with isLoading, isSuccess, and error states for use in the customer ordering page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Update the QR codes on the Table Management page to encode the URL `/order/:tableId` so that scanning a table's QR code navigates to the customer ordering page for that specific table",
+      "acceptanceCriteria": [
+        "The QR code for each table encodes the URL `/order/[tableNumber]` (zero-padded, e.g., `/order/01`)",
+        "Scanning any table's QR code routes to the customer ordering page for that specific table",
+        "The QR code modal download still works and exports the updated QR value",
+        "No change to the visual appearance of the table cards or QR modal beyond the encoded URL"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Tables.tsx",
+          "operation": "modify",
+          "description": "Update the QR code value passed to SimpleQRCode and QRCodeModal components to use `/order/[paddedTableNumber]` format (e.g., `/order/01` for Table 1). Use the existing `padTableNumber` utility from `lib/utils.ts` to zero-pad the table number. Ensure the updated URL is used consistently in both the inline QR preview and the modal."
+        },
+        {
+          "path": "frontend/src/components/tables/TableCard.tsx",
+          "operation": "modify",
+          "description": "Update the SimpleQRCode component usage to pass the `/order/[paddedTableNumber]` URL as the value prop instead of the current QR value. Use `padTableNumber(table.number)` to format the table number consistently."
+        },
+        {
+          "path": "frontend/src/components/tables/QRCodeModal.tsx",
+          "operation": "modify",
+          "description": "Update the SimpleQRCode component usage in the modal to render the `/order/[paddedTableNumber]` URL. Ensure the download functionality captures the updated QR code SVG with the new encoded URL."
+        }
+      ]
+    }
+  ]
+}

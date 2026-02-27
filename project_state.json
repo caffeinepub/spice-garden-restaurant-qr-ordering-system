@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Modern SaaS UI for a Restaurant QR Table Ordering System for 'Spice Garden Restaurant'. Includes multi-section dashboard, live orders, sales analytics, menu management with availability toggles, table management with QR codes, kitchen display screen, and a mobile-facing customer ordering page accessible via QR code scan. Light theme with red accents, Stripe/Notion-inspired design.",
+  "architectural_notes": [
+    "React SPA with sidebar navigation (Dashboard, Orders, Menu, Tables, Analytics, Kitchen, Settings)",
+    "Light theme with white background and red (#DC2626) accent colors, 12px border radius, soft shadows",
+    "Kitchen display uses dark theme (#111827 background) for kitchen environment",
+    "Customer-facing QR ordering page is a separate mobile-optimized route (e.g., /order/:tableId) accessible without authentication"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-persistent-sidebar-navigation-with-logo-restaurant-name-spice-garden-restaurant-and-links-to-dashboard-orders-menu-tables-analytics-kitchen-display-and-settings-the-sidebar-should-be-collapsible-on-smaller-screens-and-highlight-the-active-route",
+      "title": "Implement a persistent sidebar navigation with logo, restaurant name ('Spice Garden Restaurant'), and links to: Dashboard, Orders, Menu, Tables, Analytics, Kitchen Display, and Settings. The sidebar should be collapsible on smaller screens and highlight the active route.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-main-dashboard-page-showing-total-revenue-kpi-card-total-orders-kpi-card-active-tables-kpi-card-a-revenue-orders-line-or-bar-chart-last-7-days-a-live-order-notifications-panel-listing-recent-incoming-orders-with-table-number-order-items-and-timestamp-and-a-top-selling-items-list",
+      "title": "Build the main Dashboard page showing: total revenue KPI card, total orders KPI card, active tables KPI card, a revenue/orders line or bar chart (last 7 days), a live order notifications panel listing recent incoming orders with table number, order items, and timestamp, and a top-selling items list.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-orders-page-displaying-all-current-orders-in-a-card-based-list-each-order-card-must-show-table-number-e-g-table-01-table-02-list-of-ordered-items-with-quantities-and-prices-order-status-badge-new-preparing-ready-served-and-order-timestamp-include-filter-tabs-for-order-status",
+      "title": "Build an Orders page displaying all current orders in a card-based list. Each order card must show: table number (e.g., Table 01, Table 02), list of ordered items with quantities and prices, order status badge (New, Preparing, Ready, Served), and order timestamp. Include filter tabs for order status.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-menu-management-page-with-a-grid-of-food-item-cards-each-card-must-display-food-image-item-name-category-price-and-an-availability-toggle-switch-include-a-search-bar-category-filter-chips-and-an-add-item-button-that-opens-a-modal-form-for-creating-new-menu-items-name-category-price-description-image-url-availability",
+      "title": "Build a Menu Management page with a grid of food item cards. Each card must display: food image, item name, category, price, and an availability toggle switch. Include a search bar, category filter chips, and an 'Add Item' button that opens a modal form for creating new menu items (name, category, price, description, image URL, availability).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-table-management-page-showing-a-grid-of-table-cards-each-card-must-display-table-number-table-01-through-table-12-current-status-available-occupied-reserved-number-of-seated-guests-and-a-qr-code-image-unique-to-the-table-include-a-button-on-each-card-to-view-or-download-the-qr-code",
+      "title": "Build a Table Management page showing a grid of table cards. Each card must display: table number (Table 01 through Table 12), current status (Available, Occupied, Reserved), number of seated guests, and a QR code image unique to the table. Include a button on each card to view or download the QR code.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-analytics-page-with-multiple-charts-daily-revenue-bar-chart-last-30-days-orders-by-category-pie-donut-chart-peak-hours-heatmap-or-bar-chart-and-a-summary-stats-row-average-order-value-orders-today-revenue-today-table-turnover-rate-use-sample-data-for-all-charts",
+      "title": "Build an Analytics page with multiple charts: daily revenue bar chart (last 30 days), orders by category pie/donut chart, peak hours heatmap or bar chart, and a summary stats row (average order value, orders today, revenue today, table turnover rate). Use sample data for all charts.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-kitchen-display-screen-kds-page-featuring-large-order-cards-arranged-in-a-grid-each-card-must-show-table-number-ordered-items-with-quantities-time-elapsed-since-order-was-placed-and-two-action-buttons-preparing-and-ready-cards-should-visually-change-color-based-on-status-e-g-white-for-new-amber-for-preparing-green-for-ready-display-a-count-badge-for-pending-orders",
+      "title": "Build a Kitchen Display Screen (KDS) page featuring large order cards arranged in a grid. Each card must show: table number, ordered items with quantities, time elapsed since order was placed, and two action buttons: 'Preparing' and 'Ready'. Cards should visually change color based on status (e.g., white for new, amber for preparing, green for ready). Display a count badge for pending orders.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-settings-page-with-sections-for-restaurant-profile-name-address-phone-logo-upload-placeholder-notification-preferences-toggle-for-sound-alerts-email-alerts-and-qr-code-customization-color-picker-or-preview-use-a-tabbed-or-sectioned-layout",
+      "title": "Build a Settings page with sections for: Restaurant Profile (name, address, phone, logo upload placeholder), Notification Preferences (toggle for sound alerts, email alerts), and QR Code Customization (color picker or preview). Use a tabbed or sectioned layout.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-design-system-across-the-entire-application-white-ffffff-background-red-primary-accent-e53e3e-or-similar-vibrant-red-neutral-grays-for-secondary-text-and-borders-12px-border-radius-on-all-cards-and-buttons-subtle-box-shadows-e-g-0-2px-8px-rgba-0-0-0-0-08-inter-or-similar-modern-sans-serif-typography-and-a-consistent-spacing-scale-the-overall-aesthetic-should-be-inspired-by-stripe-notion-minimal-professional-and-clean",
+      "title": "Apply a cohesive visual design system across the entire application: white (#FFFFFF) background, red primary accent (#E53E3E or similar vibrant red), neutral grays for secondary text and borders, 12px border radius on all cards and buttons, subtle box shadows (e.g., 0 2px 8px rgba(0,0,0,0.08)), Inter or similar modern sans-serif typography, and a consistent spacing scale. The overall aesthetic should be inspired by Stripe/Notion — minimal, professional, and clean.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-food-item-images-and-the-restaurant-logo-as-static-assets-from-frontend-public-assets-generated-use-these-images-on-the-menu-management-page-cards-and-the-sidebar-logo-area",
+      "title": "Render generated food item images and the restaurant logo as static assets from frontend/public/assets/generated. Use these images on the Menu Management page cards and the sidebar logo area.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-mobile-optimized-customer-facing-ordering-page-at-route-order-tableid-when-a-customer-scans-the-qr-code-for-a-table-this-page-loads-showing-the-restaurant-name-and-logo-the-table-number-the-full-menu-grouped-by-category-with-item-images-names-descriptions-and-prices-the-customer-can-add-remove-items-adjust-quantities-via-buttons-and-see-a-running-cart-summary-at-the-bottom-a-place-order-button-submits-the-cart-to-the-backend-placeorder-function-on-success-show-a-confirmation-screen-with-an-order-summary-the-page-must-be-fully-usable-on-a-mobile-viewport-without-the-sidebar-or-admin-navigation",
+      "title": "Create a mobile-optimized customer-facing ordering page at route `/order/:tableId`. When a customer scans the QR code for a table, this page loads showing: the restaurant name and logo, the table number, the full menu grouped by category with item images, names, descriptions, and prices. The customer can add/remove items, adjust quantities via +/- buttons, and see a running cart summary at the bottom. A 'Place Order' button submits the cart to the backend `placeOrder` function. On success, show a confirmation screen with an order summary. The page must be fully usable on a mobile viewport without the sidebar or admin navigation.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-qr-codes-generated-on-the-table-management-page-so-that-each-table-s-qr-code-encodes-the-url-order-tableid-e-g-order-01-for-table-01-the-existing-simpleqrcode-and-qrcodemodal-components-should-use-this-url-as-the-qr-value-so-that-scanning-the-code-navigates-to-the-correct-customer-ordering-page",
+      "title": "Update the QR codes generated on the Table Management page so that each table's QR code encodes the URL `/order/:tableId` (e.g., `/order/01` for Table 01). The existing `SimpleQRCode` and `QRCodeModal` components should use this URL as the QR value so that scanning the code navigates to the correct customer ordering page.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-9",
+      "summary": "Store sample data (orders, menu items, tables, analytics figures) in backend Motoko actor state so the frontend reads from the canister. Implement query endpoints for: listOrders, listMenuItems, listTables, getAnalyticsSummary, and update endpoints for: updateOrderStatus, toggleMenuItemAvailability, updateTableStatus.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Build a mobile-friendly customer-facing ordering page that loads when a customer scans a table's QR code. It should show the menu, allow item selection and quantity adjustment, and submit an order linked to the scanned table number.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add a backend Motoko function `placeOrder` that accepts a table number, a list of ordered items (item ID, name, quantity, price), and stores the new order with status 'new' and a timestamp. Also ensure `listMenuItems` returns available items with all fields needed for the customer menu (id, name, category, price, description, imageUrl, available).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Spice Garden Restaurant QR Ordering System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

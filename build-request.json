@@ -1,0 +1,88 @@
+{
+  "kind": "build_request",
+  "title": "Mobile Customer Ordering Page via QR Code Scan",
+  "projectName": "Spice Garden Restaurant",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Add a backend Motoko function `placeOrder` that accepts a table number, a list of ordered items (item ID, name, quantity, price), and stores the new order with status 'new' and a timestamp. Also ensure `listMenuItems` returns available items with all fields needed for the customer menu (id, name, category, price, description, imageUrl, available).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i want to order by scanning qr through mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A `placeOrder(tableNumber: Text, items: [OrderItem]) -> async Order` update function exists in backend/main.mo",
+        "The placed order is persisted in the orders map with status #new and a creation timestamp",
+        "The `listMenuItems` query returns all fields: id, name, category, price, description, imageUrl, available",
+        "Only available menu items can appear on the customer-facing menu (filter by available = true)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a mobile-optimized customer-facing ordering page at route `/order/:tableId`. When a customer scans the QR code for a table, this page loads showing: the restaurant name and logo, the table number, the full menu grouped by category with item images, names, descriptions, and prices. The customer can add/remove items, adjust quantities via +/- buttons, and see a running cart summary at the bottom. A 'Place Order' button submits the cart to the backend `placeOrder` function. On success, show a confirmation screen with an order summary. The page must be fully usable on a mobile viewport without the sidebar or admin navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i want to order by scanning qr through mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Route `/order/:tableId` renders the customer ordering page without the admin sidebar or layout",
+        "The page displays the restaurant logo and name at the top and the table number prominently",
+        "Menu items are fetched from the backend and grouped by category",
+        "Each item card shows image, name, description, price, and an Add button",
+        "Added items appear in a sticky cart panel at the bottom with quantity controls (+/-) and item subtotals",
+        "A 'Place Order' button is visible when the cart has at least one item",
+        "Tapping 'Place Order' calls the backend `placeOrder` function with the tableId and cart items",
+        "On success, a confirmation screen displays the order summary and a 'Thank you' message",
+        "The page layout is responsive and optimized for mobile screens (max-width ~430px)",
+        "No admin sidebar, header, or footer from the admin Layout is rendered on this page"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Update the QR codes generated on the Table Management page so that each table's QR code encodes the URL `/order/:tableId` (e.g., `/order/01` for Table 01). The existing `SimpleQRCode` and `QRCodeModal` components should use this URL as the QR value so that scanning the code navigates to the correct customer ordering page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i want to order by scanning qr through mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The QR code for each table encodes the URL `/order/[tableNumber]` (zero-padded, e.g., `/order/01`)",
+        "Scanning any table's QR code routes to the customer ordering page for that specific table",
+        "The QR code modal download still works and exports the updated QR value",
+        "No change to the visual appearance of the table cards or QR modal beyond the encoded URL"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/hooks/ (immutable paths)",
+    "Do not modify frontend/src/components/ui/ (immutable paths)",
+    "The customer ordering page must NOT use the admin Layout component — it must be a standalone route outside the root Layout",
+    "All backend logic must remain in backend/main.mo as a single actor"
+  ],
+  "nonGoals": [
+    "Online payment processing or checkout integration",
+    "Customer account creation or authentication",
+    "Real-time order status push updates to the customer page",
+    "Multi-language or localization support",
+    "Changes to the admin dashboard, Orders, or Kitchen Display pages"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

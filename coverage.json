@@ -1,0 +1,88 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T07:45:23.510Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-12",
+        "summary": "Add a backend Motoko function `placeOrder` that accepts a table number, a list of ordered items (item ID, name, quantity, price), and stores the new order with status 'new' and a timestamp. Also ensure `listMenuItems` returns available items with all fields needed for the customer menu (id, name, category, price, description, imageUrl, available).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Create a mobile-optimized customer-facing ordering page at route `/order/:tableId`. When a customer scans the QR code for a table, this page loads showing: the restaurant name and logo, the table number, the full menu grouped by category with item images, names, descriptions, and prices. The customer can add/remove items, adjust quantities via +/- buttons, and see a running cart summary at the bottom. A 'Place Order' button submits the cart to the backend `placeOrder` function. On success, show a confirmation screen with an order summary. The page must be fully usable on a mobile viewport without the sidebar or admin navigation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CustomerOrder.tsx",
+          "frontend/src/components/customer/CustomerMenuItem.tsx",
+          "frontend/src/components/customer/CartPanel.tsx",
+          "frontend/src/components/customer/OrderConfirmation.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CustomerOrder.tsx",
+          "frontend/src/components/customer/CustomerMenuItem.tsx",
+          "frontend/src/components/customer/CartPanel.tsx",
+          "frontend/src/components/customer/OrderConfirmation.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Update the QR codes generated on the Table Management page so that each table's QR code encodes the URL `/order/:tableId` (e.g., `/order/01` for Table 01). The existing `SimpleQRCode` and `QRCodeModal` components should use this URL as the QR value so that scanning the code navigates to the correct customer ordering page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Tables.tsx",
+          "frontend/src/components/tables/TableCard.tsx",
+          "frontend/src/components/tables/QRCodeModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/tables/TableCard.tsx",
+          "frontend/src/components/tables/QRCodeModal.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/camera/useCamera.ts",
+    "frontend/src/components/customer/CartPanel.tsx",
+    "frontend/src/components/customer/CustomerMenuItem.tsx",
+    "frontend/src/components/customer/OrderConfirmation.tsx",
+    "frontend/src/components/tables/QRCodeModal.tsx",
+    "frontend/src/components/tables/TableCard.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/sampleData.ts",
+    "frontend/src/pages/CustomerOrder.tsx",
+    "frontend/src/qr-code/useQRScanner.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application entry point using TanStack Router with a flat route tree — admin routes are nested under an `adminLayoutRoute` (which renders the Layout), while the standalone `/order/$tableId` customer route is a sibling at the root level with no admin layout.",
+  "frontend/src/components/layout/Layout.tsx": "Layout wrapper component that composes the Sidebar and an Outlet for page content, plus a footer with attribution and copyright.",
+  "frontend/src/components/layout/Sidebar.tsx": "Persistent sidebar navigation component using TanStack Router's `Link` and `useRouterState` for active route detection, displaying the restaurant logo, nav items with active highlighting, and a user footer section.",
+  "frontend/src/pages/Settings.tsx": "Settings page with three card sections — Restaurant Profile (pre-filled with Spice Garden data), Notification Preferences (toggle switches), and QR Code Customization (color picker with live preview).",
+  "frontend/src/pages/KitchenDisplay.tsx": "Kitchen Display Screen page showing active orders in a grid of KitchenOrderCard components with status summary badges, refresh button, and empty state handling.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations; adds `usePlaceOrder` mutation that converts cart items to `OrderItem[]` with bigint fields and calls `actor.placeOrder`; fixes import to use `OrderStatus` enum instead of removed `Variant_pending_served`.",
+  "frontend/src/pages/CustomerOrder.tsx": "Standalone mobile-optimized customer ordering page at `/order/$tableId`; fetches available menu items, groups them by category, renders `CustomerMenuItem` cards, manages local cart state, and delegates to `CartPanel` for order submission and `OrderConfirmation` on success.",
+  "frontend/src/components/customer/CustomerMenuItem.tsx": "Reusable menu item card for the customer ordering page showing image, name, description, price, and an Add/quantity control button with tap-friendly sizing.",
+  "frontend/src/components/customer/CartPanel.tsx": "Sticky bottom cart panel fixed to the viewport bottom; shows item count badge, total price, expandable item list with +/- quantity controls, and a Place Order button with loading state.",
+  "frontend/src/components/customer/OrderConfirmation.tsx": "Full-screen order confirmation component showing a success icon, thank-you message, ordered items summary with subtotals and grand total, and an \"Order More Items\" button to reset.",
+  "frontend/src/components/tables/TableCard.tsx": "Table card component updated to encode `/order/[paddedNumber]` (e.g. `/order/01`) as the QR code value using `window.location.origin` for the base URL.",
+  "frontend/src/components/tables/QRCodeModal.tsx": "QR code modal updated to encode `/order/[paddedNumber]` URL; download still serializes the SVG with the updated value.",
+  "frontend/tailwind.config.js": "Tailwind config extended with `customer.primary`, `customer.header`, and `customer.bg` color tokens mapped to CSS variables for the customer-facing ordering page.",
+  "frontend/src/index.css": "Global styles with OKLCH color system; adds `--customer-primary`, `--customer-header`, and `--customer-bg` CSS variables for both light and dark modes used by the customer ordering page.",
+  "frontend/src/lib/sampleData.ts": "Static sample data for orders, menu items, tables, and analytics used throughout the admin UI; updated to import and use `OrderStatus` enum from the backend instead of the removed `Variant_pending_served` type."
+}
